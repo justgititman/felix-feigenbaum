@@ -1,0 +1,314 @@
+
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Felix Feigenbaum – Web Developer</title>
+  <style>
+    /* Human / approachable direction with orange accent */
+    :root {
+      --bg: oklch(98% 0.004 240);
+      --surface: oklch(100% 0 0);
+      --fg: oklch(20% 0.02 240);
+      --muted: oklch(50% 0.018 240);
+      --border: oklch(90% 0.006 240);
+      --accent: oklch(56% 0.12 170); /* Blau */
+      --accent-orange: oklch(58% 0.16 35); /* Orange als Akzent */
+
+      --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 0 80px;
+      gap: 32px;
+    }
+
+    .profile-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 4px solid var(--accent-orange);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--fg);
+      text-align: center;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--muted);
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0 8px;
+    }
+
+    /* Lern-Story Section */
+    .learn-story {
+      background: var(--surface);
+      padding: 100px 0;
+      margin-top: 80px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 40px;
+      color: var(--fg);
+      text-align: left;
+    }
+
+    .section-title .accent {
+      color: var(--accent-orange);
+    }
+
+    .story-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .story-content {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .story-text p {
+      font-size: 18px;
+      color: var(--fg);
+      margin-bottom: 24px;
+      text-align: left;
+      line-height: 1.7;
+    }
+
+    .story-text p:first-of-type::first-letter {
+      font-size: 1.4em;
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-right: 4px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tech-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tech-tag span {
+      color: var(--accent-orange);
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--fg);
+    }
+
+    .cta p {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: white;
+      box-shadow: 0 4px 16px rgba(255, 106, 51, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: oklch(60% 0.14 35);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 106, 51, 0.35);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .hero {
+        padding: 80px 0 60px;
+      }
+      .learn-story,
+      .cta {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero" data-od-id="hero-section">
+      <div class="profile-photo" data-od-id="profile-photo">
+        <!-- Foto eingebunden -->
+        <img src="mrmajckl-pixelwanderer-smiling-man-10159491.jpg" alt="Felix Feigenbaum" />
+      </div>
+      <div class="hero-content">
+        <h1 data-od-id="hero-title">Hallo, ich bin Felix Feigenbaum</h1>
+        <p class="subtitle" data-od-id="hero-subtitle">
+          Web Developer in Ausbildung – gerade dabei, moderne Webseiten zu bauen, 
+          auf GitHub zu veröffentlichen und über Cloudflare online zu stellen.
+        </p>
+      </div>
+    </section>
+
+    <!-- Lern-Story Section -->
+    <section class="learn-story" data-od-id="learn-story-section">
+      <div class="container">
+        <h2 class="section-title" data-od-id="section-title">
+          Was ich <span class="accent">lerne</span>
+        </h2>
+        <div class="story-content">
+          <div class="story-text" data-od-id="story-text">
+            <p>
+              Derzeit vertiefe ich meine Kenntnisse in der modernen Webentwicklung – von der Erstellung 
+              ansprechender Landingpages bis hin zur Veröffentlichung auf öffentlichen Plattformen. 
+              Mein aktueller Fokus liegt auf dem kompletten Workflow: Design, Entwicklung, Versionierung 
+              und Hosting.
+            </p>
+            <p>
+              Besonders spannend finde ich den Prozess, eigene Projekte mit Tools wie <strong>Open Design</strong> 
+              zu entwickeln, sie auf <strong>GitHub</strong> zu versionieren und schließlich mit <strong>Cloudflare</strong> 
+              schnell und sicher für die Welt zugänglich zu machen. Jede neue Erkenntnis bringt mich der 
+              Professionalität einen Schritt näher.
+            </p>
+            <p>
+              Ich lerne, dass gute Webseiten nicht nur gut aussehen müssen – sie müssen auch schnell, 
+              zugänglich und einfach wartbar sein. Dieser Ansatz prägt, wie ich meine aktuellen Projekte 
+              angehe und welche Entscheidungen ich treffe.
+            </p>
+          </div>
+          <div class="tech-stack" data-od-id="tech-stack">
+            <div class="tech-tag" data-od-id="tech-tag-1"><span>🎨</span> Open Design</div>
+            <div class="tech-tag" data-od-id="tech-tag-2"><span>📂</span> GitHub</div>
+            <div class="tech-tag" data-od-id="tech-tag-3"><span>☁️</span> Cloudflare</div>
+            <div class="tech-tag" data-od-id="tech-tag-4"><span>🌐</span> HTML/CSS</div>
+            <div class="tech-tag" data-od-id="tech-tag-5"><span>🚀</span> Deployment</div>
+            <div class="tech-tag" data-od-id="tech-tag-6"><span>📱</span> Responsive</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" data-od-id="cta-section">
+      <h2 data-od-id="cta-title">Lass uns sprechen</h2>
+      <p data-od-id="cta-subtitle">
+        Hast du Fragen, Ideen oder möchtest einfach nur Hallo sagen?
+      </p>
+      <a href="mailto:felixfeigenbaum.fang028@passinbox.com" class="btn btn-primary" data-od-id="cta-btn">
+        📧 Kontakt aufnehmen
+      </a>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" data-od-id="footer">
+    <p>© 2025 Felix Feigenbaum. Alle Rechte vorbehalten.</p>
+  </footer>
+</body>
+</html>
